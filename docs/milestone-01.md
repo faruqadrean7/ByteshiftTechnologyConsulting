@@ -1,5 +1,7 @@
 # Milestone 01 — fondasi konten sektor
 
+Fondasi ini dipertahankan sebagai hasil teknis. Setelah pemilik proyek memprioritaskan website induk, halaman sektor publik dinonaktifkan secara default sampai tahap ekspansi.
+
 ## Tujuan
 
 Membuktikan alur penyimpanan konten sektor di PostgreSQL hingga tampil di website publik. Perubahan draf tidak boleh terlihat oleh pengunjung sebelum versi tersebut diterbitkan. Milestone ini menyiapkan skema dan API baca publik. Antarmuka editor dan API tulis dengan autentikasi menjadi pekerjaan milestone berikutnya.

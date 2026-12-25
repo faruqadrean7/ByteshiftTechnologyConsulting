@@ -1,6 +1,6 @@
 # Pertanyaan untuk pemilik proyek
 
-Dokumen ini mengumpulkan informasi yang diperlukan untuk menyelesaikan website dan CMS. **P0** memengaruhi identitas, isi yang boleh terbit, atau alur utama. **P1** memengaruhi rancangan fitur berikutnya. **P2** dapat diputuskan menjelang peluncuran. Jawaban dapat diberikan bertahap. Pekerjaan teknis yang tidak bergantung pada jawaban tetap dapat dilanjutkan.
+Dokumen ini adalah daftar pertanyaan asli. Banyak jawaban sudah diberikan melalui PDF pemilik proyek. Baca [ringkasan jawaban](owner-answers.md) dan [keputusan](decisions.md) sebelum menanyakan ulang. **P0** memengaruhi identitas, isi yang boleh terbit, atau alur utama. **P1** memengaruhi rancangan fitur berikutnya. **P2** dapat diputuskan menjelang peluncuran. Detail sektor dan usaha ditunda atas instruksi terbaru.
 
 ## P0 — keputusan yang perlu dijawab lebih awal
 

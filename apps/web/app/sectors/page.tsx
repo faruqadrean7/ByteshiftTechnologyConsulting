@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { connection } from "next/server";
+import { notFound } from "next/navigation";
 import { getSectors } from "@/lib/sectors";
 
 export const instant = false;
 
 export default async function SectorsPage() {
+  if (process.env.ENABLE_SECTORS !== "true") notFound();
   await connection();
   const sectors = await getSectors();
   return <main className="shell content-page">

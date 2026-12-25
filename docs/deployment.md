@@ -13,7 +13,7 @@ Pilihan hosting saat ini adalah VPS atau server milik sendiri. Konfigurasi ini m
 
 ## Variabel produksi
 
-Salin `.env.production.example` menjadi `.env.production` **di VPS**. Isi `SITE_DOMAIN` dengan domain sebenarnya dan gunakan kata sandi database acak yang kuat. `POSTGRES_PASSWORD` dan kata sandi di `DATABASE_URL` harus sama. Karakter khusus dalam kata sandi pada URL perlu dienkode sesuai aturan URL. Simpan file dengan izin terbatas dan jangan masukkan ke Git. Kredensial contoh dalam repository hanya untuk dokumentasi.
+Salin `.env.production.example` menjadi `.env.production` **di VPS**. Isi `SITE_DOMAIN` dengan domain sebenarnya dan gunakan kata sandi database acak yang kuat. `POSTGRES_PASSWORD` dan kata sandi di `DATABASE_URL` harus sama. Karakter khusus dalam kata sandi pada URL perlu dienkode sesuai aturan URL. `ENABLE_SECTORS=false` menjaga halaman sektor tidak tampil selama rilis induk. Ketika ekspansi sektor disetujui, ubah menjadi `true` dan bangun ulang image web. Simpan file dengan izin terbatas dan jangan masukkan ke Git. Kredensial contoh dalam repository hanya untuk dokumentasi.
 
 ## Menjalankan versi yang sudah disetujui
 
@@ -29,10 +29,10 @@ API menjalankan migrasi database saat startup. Saat skema dan volume data sudah 
 
 ## Pemeriksaan setelah rilis
 
-1. Buka `https://DOMAIN/` dan `https://DOMAIN/sectors` dari luar VPS. Pastikan sertifikat TLS valid dan halaman memuat tanpa error.
+1. Buka `https://DOMAIN/` dari luar VPS. Pastikan sertifikat TLS valid dan halaman memuat tanpa error.
 2. Periksa log Caddy, web, API, dan database dengan `docker compose --env-file .env.production -f compose.prod.yaml logs --tail=100`.
 3. Periksa API dari jaringan internal tanpa membuka port API ke Internet. Contohnya jalankan `node -e "fetch('http://api:4000/api/health').then(r => r.json()).then(console.log)"` di kontainer web.
-4. Periksa satu sektor yang benar-benar diterbitkan setelah kontennya disetujui. Pada database kosong, keadaan kosong di `/sectors` adalah hasil yang diharapkan.
+4. Pastikan `/sectors` belum tersedia pada rilis induk. Periksa halaman tersebut kembali ketika ekspansi sektor diaktifkan dan kontennya sudah disetujui.
 
 ## Batas saat ini
 

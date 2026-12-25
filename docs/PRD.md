@@ -8,21 +8,21 @@
 
 ## 1. Ringkasan produk
 
-ByteShift Technology membutuhkan website perusahaan yang menjelaskan identitas, arah, delapan sektor, rencana produk, solusi, proyek, wawasan, dan jalur kontak. Tim internal mengelola konten melalui CMS. Website induk bersifat informatif. Sistem operasional masing-masing sektor dapat dikembangkan sebagai produk atau situs tersendiri di kemudian hari.
+ByteShift Technology membutuhkan website induk yang lebih dulu menjelaskan identitas, arah, pendekatan solusi, wawasan, dan jalur kontak. Detail anggota sektor, usulan usaha, produk, dan proyek akan ditambahkan pada tahap berikutnya setelah materi dan statusnya disetujui. Tim internal nantinya mengelola konten melalui CMS. Website induk bersifat informatif.
 
-Nama yang tampil sebagai identitas utama adalah **ByteShift Technology**. Istilah **ByteShift Group** dalam brief awal diperlakukan sebagai deskripsi struktur usaha sampai pemilik merek menetapkan penggunaannya. Logo dari kit ByteShift-03 adalah aset identitas utama. Domain, nama badan hukum, status sektor, dan status produk belum dikonfirmasi.
+Nama yang tampil sebagai identitas utama adalah **ByteShift Technology**. **ByteShift Group** hanya istilah publik. Logo dari kit ByteShift-03 adalah aset identitas utama. Entitas hukum masih dalam proses. Ejaan dan kepemilikan domain yang ditulis dalam jawaban pemilik perlu diverifikasi sebelum dipakai untuk metadata produksi.
 
 ## 2. Masalah dan hasil yang diinginkan
 
-Pengunjung perlu memahami apa yang dibangun ByteShift Technology, sektor mana yang relevan, dan cara memulai percakapan. Tim internal perlu menerbitkan informasi secara terkendali tanpa perubahan kode untuk setiap pembaruan. Konten yang masih berupa rencana perlu dibedakan jelas dari layanan yang sudah tersedia.
+Pengunjung perlu memahami siapa ByteShift Technology, arah pengembangannya, dan cara memulai percakapan. Tim internal perlu menerbitkan informasi secara terkendali tanpa perubahan kode untuk setiap pembaruan. Layanan yang masih dikembangkan perlu dijelaskan secara jujur.
 
-Hasil produk yang diinginkan mencakup identitas perusahaan yang konsisten, konten yang dapat diperbarui, pengalaman mobile yang baik, aksesibilitas, penemuan melalui mesin pencari, dan dasar arsitektur untuk situs sektor terpisah.
+Hasil produk yang diinginkan mencakup identitas perusahaan yang konsisten, konten dua bahasa yang dapat diperbarui, pengalaman mobile yang baik, aksesibilitas, penemuan melalui mesin pencari, dan dasar arsitektur untuk ekspansi sektor di kemudian hari.
 
 ## 3. Pengguna
 
 | Pengguna | Kebutuhan utama |
 | --- | --- |
-| Calon pelanggan atau mitra | Memahami sektor, solusi, bukti kerja yang boleh dipublikasikan, dan kontak |
+| Calon pelanggan, investor, atau mitra | Memahami perusahaan, pendekatan solusi, arah pengembangan, dan kontak |
 | Pengunjung umum atau kandidat | Memahami identitas, visi, dan arah perusahaan |
 | Editor | Menulis, menyimpan draf, meninjau perubahan, dan mengelola media |
 | Admin | Mengelola akses, pengaturan situs, dan publikasi sesuai kewenangan |
@@ -33,7 +33,7 @@ Peran tambahan seperti reviewer dan penerjemah bergantung pada jawaban di [perta
 
 | Tujuan | Cara mengukur | Status target |
 | --- | --- | --- |
-| Pengunjung menemukan sektor yang relevan | Navigasi dari beranda ke detail sektor | Target ditetapkan setelah analitik disetujui |
+| Pengunjung memahami identitas perusahaan | Interaksi dengan Beranda dan Tentang | Target ditetapkan setelah analitik disetujui |
 | Pengunjung dapat menghubungi perusahaan | Pengiriman formulir atau klik kanal kontak | Tujuan dan penerima perlu dikonfirmasi |
 | Tim dapat memperbarui konten | Waktu dari draf hingga terbit dan keberhasilan publikasi | Baseline setelah CMS digunakan |
 | Situs dapat digunakan dengan nyaman | Audit aksesibilitas, mobile, dan Core Web Vitals | Ambang teknis awal di bagian 9 |
@@ -44,25 +44,23 @@ Tidak ada angka klien, omzet, pengalaman, atau hasil bisnis yang diasumsikan.
 
 | Halaman | Isi minimum | Sumber konten |
 | --- | --- | --- |
-| Beranda `/` | Identitas, hero, pengantar, delapan sektor, fokus karya, prinsip, CTA | CMS untuk teks dan susunan, konfigurasi untuk pola UI |
-| Tentang `/about` | Profil, visi, misi, nilai, cara kerja, struktur sektor | CMS |
-| Sektor `/sectors` | Daftar sektor dan status terverifikasi | CMS |
-| Detail `/sectors/{slug}` | Bidang, masalah, fokus teknologi, rencana layanan, status, CTA | CMS |
-| Produk `/products` | Produk dan status yang dapat dipertanggungjawabkan | CMS |
-| Solusi `/solutions` | Kebutuhan berdasarkan kelompok audiens | CMS |
-| Proyek `/projects` | Proyek internal atau karya yang diizinkan terbit | CMS |
+| Beranda `/` | Identitas, hero, pengantar, pendekatan solusi, arah perusahaan, CTA | CMS untuk teks, template tetap untuk tata letak |
+| Tentang `/about` | Profil, arah, prinsip, dan cara kerja yang sudah disetujui | CMS |
+| Solusi `/solutions` | Pendekatan terhadap kebutuhan umum tanpa klaim produk yang belum tersedia | CMS |
 | Insights `/insights` dan detail artikel | Artikel dengan kategori, penulis atau atribusi yang disetujui | CMS |
 | Kontak `/contact` | Jalur kontak, form, informasi penanganan data | CMS dan konfigurasi aman |
 
-Navbar awal mengikuti brief dengan Beranda, Tentang, Sektor, Produk, Proyek, Insights, dan Kontak. Solusi dapat masuk navigasi setelah prioritasnya diputuskan. URL sektor mandiri disimpan sebagai konfigurasi per sektor dan hanya tampil ketika alamatnya benar-benar aktif.
+Untuk rilis induk, navigasi awal adalah Beranda, Tentang, Solusi, Insights, dan Kontak. Halaman Sektor, Produk, dan Proyek menjadi ekspansi setelah kontennya siap. URL sektor mandiri disimpan sebagai konfigurasi per sektor dan hanya tampil ketika alamatnya benar-benar aktif. Halaman dan metadata ditujukan untuk bahasa Indonesia serta Inggris. Naskah terjemahan tetap perlu diperiksa pemilik konten.
+
+Halaman `/sectors` dan `/sectors/{slug}` sudah ada sebagai fondasi teknis, tetapi dinonaktifkan pada rilis induk melalui `ENABLE_SECTORS`. Database sektor belum berisi konten terbit. Aktivasi dilakukan setelah materi dan status sektor disetujui.
 
 ## 6. Persyaratan fungsional
 
 | ID | Persyaratan | Kriteria penerimaan |
 | --- | --- | --- |
 | WEB-01 | Navigasi desktop dan mobile | Semua tautan aktif, menu mobile dapat dipakai dengan keyboard dan ditutup kembali |
-| WEB-02 | Detail sektor | Slug stabil, status terlihat, konten kosong atau belum terbit tidak menjadi halaman publik |
-| WEB-03 | Produk dan proyek | Tipe serta status tampil jelas, klaim dan nama pihak luar hanya setelah persetujuan konten |
+| WEB-02 | Halaman induk | Beranda, Tentang, dan Solusi menjelaskan perusahaan tanpa klaim sektor atau produk yang belum disetujui |
+| WEB-03 | Ekspansi sektor dan karya | Detail sektor, produk, dan proyek muncul setelah status serta izin publikasi disetujui |
 | WEB-04 | Artikel | Kategori, slug, tanggal publikasi, metadata, dan konten terstruktur dapat dikelola |
 | WEB-05 | Kontak | Validasi input, status sukses atau gagal, perlindungan spam, dan tujuan pengiriman terkonfigurasi |
 | CMS-01 | Akses editor | Pengguna yang belum masuk tidak dapat membaca draf atau memakai API tulis |
@@ -78,7 +76,7 @@ Konten sektor sudah memiliki skema revisi dan API baca publik. Fitur CMS lain da
 
 | Tipe | Bidang inti |
 | --- | --- |
-| Halaman | slug, judul, ringkasan, blok konten, metadata SEO, revisi, status publikasi |
+| Halaman | slug, bahasa, judul, ringkasan, bidang template tetap, metadata SEO, revisi, status publikasi |
 | Sektor | slug, nama, ringkasan, masalah, fokus teknologi, rencana layanan, status pengembangan, tautan situs mandiri, revisi |
 | Produk | slug, nama, ringkasan, sektor terkait, status produk, fitur yang sudah terverifikasi, revisi |
 | Solusi | slug, audiens, masalah, pendekatan, sektor atau produk terkait, revisi |
@@ -113,16 +111,16 @@ Website induk tidak menjalankan login pelanggan, dashboard pelanggan, pembayaran
 | Tahap | Keluaran | Gerbang selesai |
 | --- | --- | --- |
 | 01 Fondasi sektor | PostgreSQL, revisi, API publik, daftar dan detail sektor, tes | Sudah diimplementasikan dan diuji lokal |
-| 02 CMS editor | Akun, sesi, peran, API tulis, editor sektor, pratinjau, publikasi | Editor dapat membuat dan menerbitkan sektor tanpa perubahan kode, akses tidak sah ditolak |
-| 03 Konten inti dan desain | Beranda final, Tentang, sektor, navigasi, design system | Konten disetujui dan diuji pada mobile, desktop, serta keyboard |
-| 04 Konten lanjutan | Produk, solusi, proyek, artikel, media | Alur draf dan publikasi tiap tipe lulus |
+| 02 Website induk | Beranda, Tentang, Solusi, navigasi, desain, dan dua bahasa | Isi jujur, responsif, dan dapat ditinjau pemilik proyek |
+| 03 CMS halaman induk | Akun, sesi, persetujuan admin, API tulis, pratinjau, publikasi halaman dan artikel | Pemilik dapat mengelola konten induk tanpa perubahan kode |
+| 04 Ekspansi sektor dan karya | Sektor, produk, proyek, artikel lanjutan, dan media | Hanya materi yang disetujui tampil publik |
 | 05 Kontak dan persiapan rilis | Form, SEO, analitik yang disetujui, keamanan, backup, deployment | Uji end-to-end, audit, pemulihan, dan pemeriksaan publikasi lulus |
 
 Urutan detail dapat berubah sesuai jawaban bisnis dan ketersediaan materi. Kriteria yang bergantung pada keputusan pemilik produk ditandai dalam [questions.md](questions.md).
 
 ## 12. Risiko dan ketergantungan
 
-- Status dan rincian sektor belum dikonfirmasi, sehingga publikasi konten harus menunggu verifikasi.
+- Rincian sektor dan ide usaha sengaja ditunda oleh pemilik proyek. Fondasi teknis yang ada tidak menjadi alasan untuk menerbitkannya lebih awal.
 - Nama, domain, entitas hukum, dan catatan pemeriksaan merek dalam kit membutuhkan keputusan sebelum investasi merek atau peluncuran besar.
 - Produk, karya klien, testimoni, dan kanal kontak perlu bahan serta izin publikasi.
 - Tujuan penyimpanan media, penyedia email, hosting, dan kebutuhan privasi memengaruhi rancangan operasi.

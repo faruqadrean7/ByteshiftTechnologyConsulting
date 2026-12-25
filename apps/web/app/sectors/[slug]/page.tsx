@@ -9,12 +9,14 @@ export const instant = false;
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (process.env.ENABLE_SECTORS !== "true") return { title: "Sektor belum tersedia", robots: { index: false } };
   const { slug } = await params;
   const sector = await getSector(slug);
   return { title: sector ? `${sector.name} | ByteShift Technology` : "Sektor tidak ditemukan", description: sector?.summary };
 }
 
 export default async function SectorPage({ params }: Props) {
+  if (process.env.ENABLE_SECTORS !== "true") notFound();
   await connection();
   const { slug } = await params;
   const sector = await getSector(slug);

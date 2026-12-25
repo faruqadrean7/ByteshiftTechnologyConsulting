@@ -4,6 +4,7 @@
 | --- | --- |
 | [PRD.md](PRD.md) | Tujuan, cakupan, kebutuhan, kualitas, dan tahapan produk |
 | [questions.md](questions.md) | Informasi yang perlu dijawab pemilik proyek, dengan prioritas |
+| [owner-answers.md](owner-answers.md) | Ringkasan jawaban PDF dan bagian yang masih memerlukan rincian |
 | [decisions.md](decisions.md) | Keputusan terkonfirmasi, usulan teknis, dan hal terbuka |
 | [working-agreements.md](working-agreements.md) | Cara tim mengubah kode, data, dan konten |
 | [content-guidelines.md](content-guidelines.md) | Identitas, nada bahasa, dan aturan klaim publik |

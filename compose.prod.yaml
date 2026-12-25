@@ -33,9 +33,12 @@ services:
   web:
     build:
       context: ./apps/web
+      args:
+        ENABLE_SECTORS: ${ENABLE_SECTORS:-false}
     restart: unless-stopped
     environment:
       API_INTERNAL_URL: http://api:4000
+      ENABLE_SECTORS: ${ENABLE_SECTORS:-false}
     depends_on: [api]
     networks: [private, public]
 

@@ -29,7 +29,7 @@ make dev-api
 make dev-web
 ```
 
-Website tersedia di `http://localhost:3000`. Pemeriksaan API tersedia di `http://127.0.0.1:4000/api/health`. Daftar sektor terbit ada di `/sectors` dan `/api/v1/sectors`. Database kosong pada awalnya, karena isi dan status sektor belum diverifikasi.
+Website tersedia di `http://localhost:3000`. Pemeriksaan API tersedia di `http://127.0.0.1:4000/api/health`. Fondasi sektor tetap ada, tetapi halaman `/sectors` dan detailnya dinonaktifkan secara default sampai tahap ekspansi. Database kosong pada awalnya, karena isi dan status sektor belum diverifikasi.
 
 ## Pemeriksaan
 
