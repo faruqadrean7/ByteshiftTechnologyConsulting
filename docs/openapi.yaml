@@ -1,0 +1,63 @@
+openapi: 3.1.0
+info:
+  title: ByteShift Public Content API
+  version: 0.1.0
+  description: API baca publik. Hanya revisi sektor yang diterbitkan yang terlihat.
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      responses:
+        '200':
+          description: Layanan berjalan
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service]
+                properties:
+                  status: { type: string, const: ok }
+                  service: { type: string, const: byteshift-api }
+  /api/v1/sectors:
+    get:
+      operationId: listPublishedSectors
+      responses:
+        '200':
+          description: Daftar sektor terbit
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Sector' }
+  /api/v1/sectors/{slug}:
+    get:
+      operationId: getPublishedSector
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Detail sektor terbit
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Sector' }
+        '404':
+          description: Sektor tidak ditemukan atau belum diterbitkan
+components:
+  schemas:
+    Sector:
+      type: object
+      required: [slug, name, summary, problem, technology_focus, planned_offering, development_status, revision_number]
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        summary: { type: string }
+        problem: { type: string }
+        technology_focus: { type: string }
+        planned_offering: { type: string }
+        development_status:
+          type: string
+          enum: [exploring, building, coming_soon]
+        revision_number: { type: integer, minimum: 1 }
