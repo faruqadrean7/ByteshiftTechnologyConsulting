@@ -5,6 +5,7 @@
 | [PRD.md](PRD.md) | Tujuan, cakupan, kebutuhan, kualitas, dan tahapan produk |
 | [design-prd.md](design-prd.md) | Spesifikasi UI/UX untuk wireframe, desain visual, prototipe, dan handoff |
 | [ui-review.md](ui-review.md) | Laporan layar UI yang sudah dibuat, rute, dan batas pratinjau |
+| [ui-refresh-v2.md](ui-refresh-v2.md) | Perubahan visual untuk peninjauan UI versi kedua |
 | [questions.md](questions.md) | Informasi yang perlu dijawab pemilik proyek, dengan prioritas |
 | [owner-answers.md](owner-answers.md) | Ringkasan jawaban PDF dan bagian yang masih memerlukan rincian |
 | [decisions.md](decisions.md) | Keputusan terkonfirmasi, usulan teknis, dan hal terbuka |
