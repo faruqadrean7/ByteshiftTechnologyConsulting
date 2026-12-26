@@ -1,63 +1,283 @@
 openapi: 3.1.0
 info:
-  title: ByteShift Public Content API
-  version: 0.1.0
-  description: API baca publik. Hanya revisi sektor yang diterbitkan yang terlihat.
+  title: ByteShift Content API
+  version: 1.0.0
+  description: Public responses use published revisions only. Admin writes require an HttpOnly SameSite=Strict session cookie and, when configured, a matching Origin.
+servers:
+  - url: /
 paths:
   /api/health:
     get:
-      operationId: getHealth
+      operationId: health
       responses:
-        '200':
-          description: Layanan berjalan
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [status, service]
-                properties:
-                  status: { type: string, const: ok }
-                  service: { type: string, const: byteshift-api }
+        '200': {description: Healthy}
   /api/v1/sectors:
     get:
       operationId: listPublishedSectors
       responses:
-        '200':
-          description: Daftar sektor terbit
-          content:
-            application/json:
-              schema:
-                type: array
-                items: { $ref: '#/components/schemas/Sector' }
+        '200': {description: Published sectors, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Sector'}}}}}
   /api/v1/sectors/{slug}:
     get:
       operationId: getPublishedSector
-      parameters:
-        - in: path
-          name: slug
-          required: true
-          schema: { type: string }
+      parameters: [{name: slug, in: path, required: true, schema: {type: string}}]
       responses:
-        '200':
-          description: Detail sektor terbit
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/Sector' }
-        '404':
-          description: Sektor tidak ditemukan atau belum diterbitkan
+        '200': {description: Published sector, content: {application/json: {schema: {$ref: '#/components/schemas/Sector'}}}}
+        '404': {description: Not published}
+  /api/v1/pages/{slug}:
+    get:
+      operationId: getPublishedPage
+      parameters: [{name: slug, in: path, required: true, schema: {type: string, enum: [home, about, solutions, insights, contact, privacy]}}, {$ref: '#/components/parameters/Locale'}]
+      responses:
+        '200': {description: Published page, content: {application/json: {schema: {$ref: '#/components/schemas/Content'}}}}
+        '404': {description: Not published}
+  /api/v1/articles:
+    get:
+      operationId: listPublishedArticles
+      parameters: [{$ref: '#/components/parameters/Locale'}]
+      responses:
+        '200': {description: Latest 100 published articles, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Content'}}}}}
+  /api/v1/articles/{slug}:
+    get:
+      operationId: getPublishedArticle
+      parameters: [{name: slug, in: path, required: true, schema: {type: string}}, {$ref: '#/components/parameters/Locale'}]
+      responses:
+        '200': {description: Published article, content: {application/json: {schema: {$ref: '#/components/schemas/Content'}}}}
+        '404': {description: Not published}
+  /api/v1/settings:
+    get:
+      operationId: publicSettings
+      responses: {'200': {description: Site settings, content: {application/json: {schema: {$ref: '#/components/schemas/Settings'}}}}}
+  /api/v1/contact:
+    post:
+      operationId: submitContact
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ContactInput'}}}}
+      responses:
+        '201': {description: Stored, content: {application/json: {schema: {type: object, properties: {id: {type: integer}, status: {type: string, const: new}}}}}}
+        '400': {description: Invalid input}
+        '429': {description: Too many submissions}
+  /api/v1/media/{id}:
+    get:
+      operationId: getMedia
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: PNG JPEG or WebP bytes}, '404': {description: Not found}}
+  /api/v1/admin/login:
+    post:
+      operationId: adminLogin
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [email, password], properties: {email: {type: string}, password: {type: string}}}}}}
+      responses: {'200': {description: Session cookie and user, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}, '401': {description: Invalid credentials}, '429': {description: Too many attempts}}
+  /api/v1/admin/me:
+    get:
+      security: [{cookieAuth: []}]
+      operationId: adminMe
+      responses: {'200': {description: Current user, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}}
+  /api/v1/admin/logout:
+    post:
+      security: [{cookieAuth: []}]
+      operationId: adminLogout
+      responses: {'204': {description: Session revoked}}
+  /api/v1/admin/change-password:
+    post:
+      security: [{cookieAuth: []}]
+      operationId: changePassword
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [current_password, new_password], properties: {current_password: {type: string}, new_password: {type: string, minLength: 12}}}}}}
+      responses: {'204': {description: Password changed and all sessions revoked}}
+  /api/v1/admin/content:
+    get:
+      security: [{cookieAuth: []}]
+      operationId: listAdminContent
+      parameters: [{name: kind, in: query, schema: {type: string, enum: [page, article]}}, {name: locale, in: query, schema: {type: string, enum: [id, en]}}]
+      responses: {'200': {description: Latest revision of each entry, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Content'}}}}}}
+  /api/v1/admin/content/{kind}/{slug}:
+    parameters: [{$ref: '#/components/parameters/Kind'}, {$ref: '#/components/parameters/Slug'}, {$ref: '#/components/parameters/Locale'}]
+    get:
+      security: [{cookieAuth: []}]
+      operationId: getAdminContent
+      responses: {'200': {description: Latest revision including drafts, content: {application/json: {schema: {$ref: '#/components/schemas/Content'}}}}}
+    post:
+      security: [{cookieAuth: []}]
+      operationId: saveDraft
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ContentInput'}}}}
+      responses: {'201': {description: New immutable draft revision, content: {application/json: {schema: {$ref: '#/components/schemas/Content'}}}}}
+  /api/v1/admin/content/{kind}/{slug}/submit:
+    post:
+      security: [{cookieAuth: []}]
+      operationId: submitContent
+      parameters: [{$ref: '#/components/parameters/Kind'}, {$ref: '#/components/parameters/Slug'}, {$ref: '#/components/parameters/Locale'}]
+      responses: {'200': {description: Submitted latest revision}, '409': {description: Invalid transition}}
+  /api/v1/admin/content/{kind}/{slug}/publish:
+    post:
+      security: [{cookieAuth: []}]
+      operationId: publishContent
+      description: Admin only.
+      parameters: [{$ref: '#/components/parameters/Kind'}, {$ref: '#/components/parameters/Slug'}, {$ref: '#/components/parameters/Locale'}]
+      responses: {'200': {description: Published latest submitted revision}, '409': {description: Invalid transition}}
+  /api/v1/admin/content/{kind}/{slug}/return:
+    post:
+      security: [{cookieAuth: []}]
+      operationId: returnContent
+      description: Admin only.
+      parameters: [{$ref: '#/components/parameters/Kind'}, {$ref: '#/components/parameters/Slug'}, {$ref: '#/components/parameters/Locale'}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [note], properties: {note: {type: string}}}}}}
+      responses: {'200': {description: Returned with review note}}
+  /api/v1/admin/review:
+    get:
+      security: [{cookieAuth: []}]
+      operationId: reviewQueue
+      description: Admin only.
+      responses: {'200': {description: Latest submitted revisions, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Content'}}}}}}
+  /api/v1/admin/inbox:
+    get:
+      security: [{cookieAuth: []}]
+      operationId: inbox
+      responses: {'200': {description: Latest 200 contact messages, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/ContactMessage'}}}}}}
+  /api/v1/admin/inbox/{id}:
+    patch:
+      security: [{cookieAuth: []}]
+      operationId: updateContact
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [status], properties: {status: {type: string, enum: [new, handling, done]}, note: {type: string}}}}}}
+      responses: {'200': {description: Updated message, content: {application/json: {schema: {$ref: '#/components/schemas/ContactMessage'}}}}}
+  /api/v1/admin/media:
+    get:
+      security: [{cookieAuth: []}]
+      operationId: listMedia
+      responses: {'200': {description: Latest 200 media metadata, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Media'}}}}}}
+    post:
+      security: [{cookieAuth: []}]
+      operationId: uploadMedia
+      requestBody: {required: true, content: {multipart/form-data: {schema: {type: object, required: [file, alt_text, license], properties: {file: {type: string, format: binary}, alt_text: {type: string}, license: {type: string}}}}}}
+      responses: {'201': {description: Image saved, content: {application/json: {schema: {$ref: '#/components/schemas/Media'}}}}, '413': {description: Exceeds 2 MB}, '415': {description: Unsupported image}}
+  /api/v1/admin/media/{id}:
+    delete:
+      security: [{cookieAuth: []}]
+      operationId: deleteMedia
+      description: Admin only. Refuses deletion if any revision body references the ID.
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {'204': {description: Deleted}, '409': {description: Referenced by content}}
+  /api/v1/admin/settings:
+    get:
+      security: [{cookieAuth: []}]
+      operationId: adminSettings
+      responses: {'200': {description: Site settings, content: {application/json: {schema: {$ref: '#/components/schemas/Settings'}}}}}
+    put:
+      security: [{cookieAuth: []}]
+      operationId: updateSettings
+      description: Admin only.
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Settings'}}}}
+      responses: {'200': {description: Site settings, content: {application/json: {schema: {$ref: '#/components/schemas/Settings'}}}}}
+  /api/v1/admin/users:
+    get:
+      security: [{cookieAuth: []}]
+      operationId: listUsers
+      description: Admin only.
+      responses: {'200': {description: User list, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/AdminUser'}}}}}}
+    post:
+      security: [{cookieAuth: []}]
+      operationId: createUser
+      description: Admin only.
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [email, password, role], properties: {email: {type: string}, password: {type: string, minLength: 12}, role: {type: string, enum: [admin, editor]}}}}}}
+      responses: {'201': {description: User created, content: {application/json: {schema: {$ref: '#/components/schemas/AdminUser'}}}}}
+  /api/v1/admin/users/{id}:
+    patch:
+      security: [{cookieAuth: []}]
+      operationId: updateUser
+      description: Admin only.
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [role], properties: {role: {type: string, enum: [admin, editor]}}}}}}
+      responses: {'200': {description: User updated, content: {application/json: {schema: {$ref: '#/components/schemas/AdminUser'}}}}}
 components:
+  securitySchemes:
+    cookieAuth: {type: apiKey, in: cookie, name: bs_session}
+  parameters:
+    Locale: {name: locale, in: query, required: false, schema: {type: string, enum: [id, en], default: id}}
+    Kind: {name: kind, in: path, required: true, schema: {type: string, enum: [page, article]}}
+    Slug: {name: slug, in: path, required: true, schema: {type: string}}
   schemas:
+    ContentInput:
+      type: object
+      required: [title, summary, body]
+      properties:
+        title: {type: string, maxLength: 200}
+        summary: {type: string, maxLength: 1000}
+        body: {type: object, description: Fixed template fields for pages or structured article content}
+        seo_title: {type: string, maxLength: 200}
+        seo_description: {type: string, maxLength: 500}
+        category: {type: string, maxLength: 100}
+        attribution: {type: string, maxLength: 200}
+    Content:
+      allOf:
+        - {$ref: '#/components/schemas/ContentInput'}
+        - type: object
+          required: [kind, slug, locale, revision_number, status]
+          properties:
+            kind: {type: string, enum: [page, article]}
+            slug: {type: string}
+            locale: {type: string, enum: [id, en]}
+            revision_number: {type: integer}
+            status: {type: string, enum: [draft, submitted, returned, published]}
+            published_at: {type: [string, 'null'], format: date-time}
+            published_revision_number: {type: [integer, 'null']}
+            review_note: {type: string}
+    ContactInput:
+      type: object
+      required: [name, email, whatsapp, topic, message]
+      properties:
+        name: {type: string, maxLength: 120}
+        email: {type: string, format: email}
+        whatsapp: {type: string, description: E.164 number beginning with +}
+        topic: {type: string, maxLength: 120}
+        message: {type: string, minLength: 10, maxLength: 5000}
+    ContactMessage:
+      allOf:
+        - {$ref: '#/components/schemas/ContactInput'}
+        - type: object
+          properties:
+            id: {type: integer}
+            status: {type: string, enum: [new, handling, done]}
+            note: {type: string}
+            created_at: {type: string, format: date-time}
+            updated_at: {type: string, format: date-time}
+    Settings:
+      type: object
+      required: [contact_email, whatsapp_url, site_title, site_description]
+      properties:
+        contact_email: {type: string}
+        whatsapp_url: {type: string}
+        site_title: {type: string}
+        site_description: {type: string}
+    Media:
+      type: object
+      required: [id, filename, mime_type, byte_size, alt_text, license, created_at]
+      properties:
+        id: {type: string}
+        filename: {type: string}
+        mime_type: {type: string, enum: [image/png, image/jpeg, image/webp]}
+        byte_size: {type: integer}
+        alt_text: {type: string}
+        license: {type: string}
+        created_at: {type: string, format: date-time}
+    User:
+      type: object
+      required: [email, role]
+      properties:
+        email: {type: string}
+        role: {type: string, enum: [admin, editor]}
+    AdminUser:
+      allOf:
+        - {$ref: '#/components/schemas/User'}
+        - type: object
+          properties:
+            id: {type: integer}
+            created_at: {type: string, format: date-time}
     Sector:
       type: object
       required: [slug, name, summary, problem, technology_focus, planned_offering, development_status, revision_number]
       properties:
-        slug: { type: string }
-        name: { type: string }
-        summary: { type: string }
-        problem: { type: string }
-        technology_focus: { type: string }
-        planned_offering: { type: string }
-        development_status:
-          type: string
-          enum: [exploring, building, coming_soon]
-        revision_number: { type: integer, minimum: 1 }
+        slug: {type: string}
+        name: {type: string}
+        summary: {type: string}
+        problem: {type: string}
+        technology_focus: {type: string}
+        planned_offering: {type: string}
+        development_status: {type: string, enum: [exploring, building, coming_soon]}
+        revision_number: {type: integer}

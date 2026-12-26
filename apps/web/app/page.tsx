@@ -1,19 +1,5 @@
-import { ArrowLink, SectionHeading, SiteShell } from "@/components/site-shell";
-import Link from "next/link";
-
-const approaches = [
-  { number: "01", title: "Memahami konteks", description: "Percakapan dimulai dari kebutuhan dan tantangan yang benar-benar ingin dijawab." },
-  { number: "02", title: "Merancang fondasi", description: "Arah teknologi disusun dengan mempertimbangkan keberlanjutan dan kemudahan berkembang." },
-  { number: "03", title: "Bertumbuh bertahap", description: "Setiap gagasan dimatangkan sebelum diperkenalkan sebagai layanan yang tersedia." },
-];
-
-export default function Home() {
-  return <SiteShell>
-    <section className="home-hero"><div className="container home-hero-grid"><div className="home-hero-copy"><div className="hero-meta"><span className="pulse-dot" /> ByteShift Technology <span className="meta-line" /> Website induk</div><h1>Membangun <em>arah baru</em> bagi teknologi digital.</h1><p>ByteShift Technology sedang menyusun fondasi untuk infrastruktur digital, perangkat lunak, dan pendekatan solusi yang relevan bagi masa depan.</p><div className="hero-actions"><ArrowLink href="/contact">Mari berdiskusi</ArrowLink><Link className="text-link" href="/about">Kenali ByteShift <span aria-hidden="true">+</span></Link></div><div className="hero-footnote"><span>01 / 03</span><span>Ide yang jelas. Fondasi yang kuat.</span></div></div><div className="hero-visual" aria-hidden="true"><div className="visual-grid" /><div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><div className="visual-core"><span>BS</span></div><div className="visual-caption">DESIGNING WHAT COMES NEXT <span>+</span></div></div></div></section>
-    <section className="light-section intro-section"><div className="container split-intro"><p className="overline dark-overline">01 / Mengenal kami</p><div><h2>Teknologi bergerak maju ketika fondasinya dipikirkan dengan baik.</h2><p>ByteShift Technology adalah identitas perusahaan teknologi yang sedang dikembangkan. Website ini menjadi ruang untuk memperkenalkan arah, cara berpikir, dan pembaruan resminya.</p><Link className="inline-link" href="/about">Lebih lanjut tentang kami <span aria-hidden="true">+</span></Link></div></div></section>
-    <section className="dark-section approach-section"><div className="container"><div className="section-topline"><SectionHeading label="02 / Pendekatan kami" title="Berangkat dari kebutuhan. Dibangun untuk berkembang." description="Kami memandang solusi digital sebagai proses yang dimulai dari pemahaman, bukan dari daftar produk yang sudah ditentukan." /><ArrowLink href="/solutions" light>Jelajahi solusi</ArrowLink></div><div className="approach-grid">{approaches.map(item => <article className="approach-card" key={item.number}><span className="card-number">{item.number} / 03</span><span className="card-icon" aria-hidden="true">+</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
-    <section className="light-section direction-section"><div className="container"><div className="direction-layout"><div><p className="overline dark-overline">03 / Arah perusahaan</p><h2>Memikirkan hari esok, bekerja dari hal yang paling mendasar.</h2></div><div className="direction-copy"><p>Fokus kami saat ini adalah mematangkan identitas, pendekatan, dan fondasi teknologi. Informasi mengenai layanan akan diperbarui ketika sudah siap diumumkan.</p><div className="direction-rule"><span>01</span><span>Kejelasan arah</span><span>+</span></div><div className="direction-rule"><span>02</span><span>Pendekatan yang relevan</span><span>+</span></div><div className="direction-rule"><span>03</span><span>Pengembangan bertahap</span><span>+</span></div></div></div></div></section>
-    <section className="insight-teaser"><div className="container teaser-inner"><div><p className="overline">04 / Insights</p><h2>Ruang untuk gagasan dan pembaruan.</h2><p>Artikel dan perspektif ByteShift akan hadir di sini setelah diterbitkan.</p></div><ArrowLink href="/insights" light>Buka Insights</ArrowLink></div></section>
-    <section className="cta-section"><div className="container cta-inner"><div><p className="overline">Mulai percakapan</p><h2>Mari bicarakan kemungkinan berikutnya.</h2></div><ArrowLink href="/contact">Hubungi kami</ArrowLink></div></section>
-  </SiteShell>;
-}
+export const instant = false;
+import { HomeContent } from './public-pages';
+import { getPublishedPage, meta } from '@/lib/public-cms';
+export async function generateMetadata() { return meta(await getPublishedPage('home','id'), 'ByteShift Technology', 'Arah dan pendekatan ByteShift Technology terhadap teknologi digital.'); }
+export default function Page() { return <HomeContent locale="id" />; }

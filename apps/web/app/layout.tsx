@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./admin-preview.css";
+import "./design-refresh.css";
+import "./admin-live.css";
 
 export const metadata: Metadata = {
   title: "ByteShift Technology",

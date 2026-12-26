@@ -1,10 +1,5 @@
-import { PageIntro, SiteShell } from "@/components/site-shell";
-import Link from "next/link";
-
-export const metadata = { title: "Kontak | ByteShift Technology", description: "Hubungi ByteShift Technology untuk memulai percakapan." };
-
-export default function ContactPage() {
-  return <SiteShell><PageIntro index="04" eyebrow="Kontak" title="Percakapan yang baik dimulai dari sini." description="Sampaikan kebutuhan atau gagasan Anda. Kami membuka ruang untuk mengenal konteksnya terlebih dahulu." />
-    <section className="light-section contact-section"><div className="container contact-grid"><div className="contact-info"><p className="overline dark-overline">Jalur komunikasi</p><h2>Mari terhubung.</h2><p>Untuk saat ini, Anda dapat menghubungi ByteShift Technology melalui email resmi. Formulir di samping masih berupa pratinjau UI.</p><a className="contact-channel" href="mailto:byteshiftstudio@gmail.com"><span><small>Email resmi</small><strong>byteshiftstudio@gmail.com</strong></span><span aria-hidden="true">+</span></a><div className="contact-side-note">Kami tidak menjanjikan waktu respons tertentu. Informasi kontak tambahan akan ditampilkan setelah diverifikasi.</div></div><div className="contact-form-wrap"><div className="form-heading"><span className="form-step">01 / Formulir</span><h2>Ceritakan kebutuhan Anda.</h2><p>Pratinjau tampilan formulir. Pengiriman data belum diaktifkan.</p></div><form className="contact-form"><div className="form-row"><label>Nama lengkap <input type="text" name="name" placeholder="Nama Anda" autoComplete="name" /></label><label>Email <input type="email" name="email" placeholder="nama@perusahaan.com" autoComplete="email" /></label></div><div className="form-row"><label>Nomor WhatsApp (wajib)<input type="tel" name="whatsapp" placeholder="+62 ..." autoComplete="tel" /></label><label>Topik <select name="topic" defaultValue=""><option value="" disabled>Pilih topik</option><option>Diskusi umum</option><option>Peluang kerja sama</option><option>Pertanyaan lainnya</option></select></label></div><label>Pesan <textarea name="message" rows={5} placeholder="Ceritakan secara singkat..." /></label><p className="form-privacy">Informasi penggunaan data akan dijelaskan dalam <Link href="/privacy">halaman Privasi</Link> sebelum formulir diaktifkan.</p><button type="button" disabled className="form-submit">Pengiriman belum aktif <span aria-hidden="true">+</span></button></form></div></div></section>
-  </SiteShell>;
-}
+export const instant = false;
+import { ContactContent } from '../public-pages';
+import { getPublishedPage, meta } from '@/lib/public-cms';
+export async function generateMetadata() { return meta(await getPublishedPage('contact','id'), 'Kontak | ByteShift Technology', 'Hubungi ByteShift Technology.'); }
+export default function Page() { return <ContactContent locale="id" />; }

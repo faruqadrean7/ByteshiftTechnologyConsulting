@@ -70,3 +70,5 @@ jobs:
           cache-from: type=gha,scope=api
           cache-to: type=gha,scope=api,mode=max
       - run: docker compose --env-file .env.production.example -f compose.prod.yaml config --quiet
+      - run: bash -n scripts/deploy/backup.sh
+      - run: docker run --rm -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" -e SITE_DOMAIN=example.com caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
