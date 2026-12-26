@@ -25,10 +25,23 @@ services:
       API_HOST: 0.0.0.0
       API_PORT: 4000
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_ALLOWED_ORIGIN: https://${SITE_DOMAIN:?Set SITE_DOMAIN}
+      COOKIE_SECURE: "true"
+      MEDIA_DIR: /var/lib/byteshift/uploads
+    volumes:
+      - uploads_data:/var/lib/byteshift/uploads
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:4000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 45s
     depends_on:
       db:
         condition: service_healthy
-    networks: [private]
+    networks: [private, public]
 
   web:
     build:
@@ -39,8 +52,16 @@ services:
     environment:
       API_INTERNAL_URL: http://api:4000
       ENABLE_SECTORS: ${ENABLE_SECTORS:-false}
-    depends_on: [api]
-    networks: [private, public]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
+    networks: [public]
 
   caddy:
     image: caddy:2-alpine
@@ -54,7 +75,9 @@ services:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
-    depends_on: [web]
+    depends_on:
+      web:
+        condition: service_healthy
     networks: [public]
 
 networks:
@@ -64,5 +87,6 @@ networks:
 
 volumes:
   postgres_data:
+  uploads_data:
   caddy_data:
   caddy_config:
