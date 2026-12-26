@@ -6,6 +6,8 @@
 
 **Sumber** Brief yang diberikan pengguna, kit logo ByteShift-03, diskusi desain, dan implementasi repositori saat ini
 
+Untuk wireframe, komponen, keadaan UI, alur CMS, dan handoff desain, gunakan [PRD desain UI/UX](design-prd.md) bersama [rencana halaman](page-plan.md).
+
 ## 1. Ringkasan produk
 
 ByteShift Technology membutuhkan website induk yang lebih dulu menjelaskan identitas, arah, pendekatan solusi, wawasan, dan jalur kontak. Detail anggota sektor, usulan usaha, produk, dan proyek akan ditambahkan pada tahap berikutnya setelah materi dan statusnya disetujui. Tim internal nantinya mengelola konten melalui CMS. Website induk bersifat informatif.

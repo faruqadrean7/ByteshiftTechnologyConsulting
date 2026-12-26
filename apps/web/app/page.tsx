@@ -1,62 +1,19 @@
+import { ArrowLink, SectionHeading, SiteShell } from "@/components/site-shell";
 import Link from "next/link";
 
-const focus = [
-  { number: "01", title: "Infrastruktur digital", description: "Menyiapkan fondasi teknologi yang dapat mendukung kebutuhan digital yang berkembang." },
-  { number: "02", title: "Perangkat lunak", description: "Merancang pengalaman dan sistem yang membantu pekerjaan menjadi lebih terarah." },
-  { number: "03", title: "Solusi bertahap", description: "Menyusun pendekatan berdasarkan kebutuhan nyata sebelum memperluas layanan." },
+const approaches = [
+  { number: "01", title: "Memahami konteks", description: "Percakapan dimulai dari kebutuhan dan tantangan yang benar-benar ingin dijawab." },
+  { number: "02", title: "Merancang fondasi", description: "Arah teknologi disusun dengan mempertimbangkan keberlanjutan dan kemudahan berkembang." },
+  { number: "03", title: "Bertumbuh bertahap", description: "Setiap gagasan dimatangkan sebelum diperkenalkan sebagai layanan yang tersedia." },
 ];
 
 export default function Home() {
-  return <main>
-    <div className="shell">
-      <header className="site-header">
-        <Link href="/" aria-label="ByteShift Technology, beranda">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/byteshift-logo.svg" alt="ByteShift Technology" width="205" height="55" />
-        </Link>
-        <nav className="header-nav" aria-label="Navigasi utama">
-          <a href="#tentang">Tentang</a>
-          <a href="#arah">Arah Kami</a>
-          <a href="#kontak">Kontak</a>
-        </nav>
-      </header>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">ByteShift Technology</p>
-          <h1 id="hero-title">Membangun infrastruktur digital untuk masa depan.</h1>
-          <p className="lead">ByteShift Technology sedang membangun fondasi untuk infrastruktur digital, perangkat lunak, dan solusi yang relevan bagi masa depan.</p>
-          <a className="hero-link" href="#tentang">Kenali ByteShift <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="hero-art" aria-hidden="true"><div className="art-core" /></div>
-      </section>
-    </div>
-    <section className="intro" id="tentang">
-      <div className="shell intro-grid">
-        <p className="eyebrow dark">Tentang Kami</p>
-        <div>
-          <h2>Teknologi untuk dunia yang berubah.</h2>
-          <p>ByteShift Technology adalah identitas perusahaan teknologi yang sedang dikembangkan. Website induk ini menjadi tempat untuk memperkenalkan arah perusahaan, cara berpikir, dan pembaruan resmi secara bertahap.</p>
-        </div>
-      </div>
-    </section>
-    <section className="direction" id="arah">
-      <div className="shell">
-        <p className="eyebrow">Arah Pengembangan</p>
-        <h2>Fondasi yang dirancang untuk terus berkembang.</h2>
-        <p className="direction-lead">Saat ini kami menyusun arah perusahaan dan mematangkan pendekatan solusi. Informasi layanan akan ditambahkan setelah siap diumumkan.</p>
-        <div className="focus-grid">
-          {focus.map((item) => <article className="focus-card" key={item.number}>
-            <span>{item.number}</span><h3>{item.title}</h3><p>{item.description}</p>
-          </article>)}
-        </div>
-      </div>
-    </section>
-    <section className="contact-band" id="kontak">
-      <div className="shell contact-inner">
-        <div><p className="eyebrow">Mari Berbicara</p><h2>Ingin mengenal ByteShift lebih jauh?</h2></div>
-        <a className="contact-link" href="mailto:byteshiftstudio@gmail.com">Kirim email <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <footer className="shell footer"><span>© ByteShift Technology</span><span>Website induk dalam pengembangan</span></footer>
-  </main>;
+  return <SiteShell>
+    <section className="home-hero"><div className="container home-hero-grid"><div className="home-hero-copy"><div className="hero-meta"><span className="pulse-dot" /> ByteShift Technology <span className="meta-line" /> Website induk</div><h1>Membangun <em>arah baru</em> bagi teknologi digital.</h1><p>ByteShift Technology sedang menyusun fondasi untuk infrastruktur digital, perangkat lunak, dan pendekatan solusi yang relevan bagi masa depan.</p><div className="hero-actions"><ArrowLink href="/contact">Mari berdiskusi</ArrowLink><Link className="text-link" href="/about">Kenali ByteShift <span aria-hidden="true">+</span></Link></div><div className="hero-footnote"><span>01 / 03</span><span>Ide yang jelas. Fondasi yang kuat.</span></div></div><div className="hero-visual" aria-hidden="true"><div className="visual-grid" /><div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><div className="visual-core"><span>BS</span></div><div className="visual-caption">DESIGNING WHAT COMES NEXT <span>+</span></div></div></div></section>
+    <section className="light-section intro-section"><div className="container split-intro"><p className="overline dark-overline">01 / Mengenal kami</p><div><h2>Teknologi bergerak maju ketika fondasinya dipikirkan dengan baik.</h2><p>ByteShift Technology adalah identitas perusahaan teknologi yang sedang dikembangkan. Website ini menjadi ruang untuk memperkenalkan arah, cara berpikir, dan pembaruan resminya.</p><Link className="inline-link" href="/about">Lebih lanjut tentang kami <span aria-hidden="true">+</span></Link></div></div></section>
+    <section className="dark-section approach-section"><div className="container"><div className="section-topline"><SectionHeading label="02 / Pendekatan kami" title="Berangkat dari kebutuhan. Dibangun untuk berkembang." description="Kami memandang solusi digital sebagai proses yang dimulai dari pemahaman, bukan dari daftar produk yang sudah ditentukan." /><ArrowLink href="/solutions" light>Jelajahi solusi</ArrowLink></div><div className="approach-grid">{approaches.map(item => <article className="approach-card" key={item.number}><span className="card-number">{item.number} / 03</span><span className="card-icon" aria-hidden="true">+</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
+    <section className="light-section direction-section"><div className="container"><div className="direction-layout"><div><p className="overline dark-overline">03 / Arah perusahaan</p><h2>Memikirkan hari esok, bekerja dari hal yang paling mendasar.</h2></div><div className="direction-copy"><p>Fokus kami saat ini adalah mematangkan identitas, pendekatan, dan fondasi teknologi. Informasi mengenai layanan akan diperbarui ketika sudah siap diumumkan.</p><div className="direction-rule"><span>01</span><span>Kejelasan arah</span><span>+</span></div><div className="direction-rule"><span>02</span><span>Pendekatan yang relevan</span><span>+</span></div><div className="direction-rule"><span>03</span><span>Pengembangan bertahap</span><span>+</span></div></div></div></div></section>
+    <section className="insight-teaser"><div className="container teaser-inner"><div><p className="overline">04 / Insights</p><h2>Ruang untuk gagasan dan pembaruan.</h2><p>Artikel dan perspektif ByteShift akan hadir di sini setelah diterbitkan.</p></div><ArrowLink href="/insights" light>Buka Insights</ArrowLink></div></section>
+    <section className="cta-section"><div className="container cta-inner"><div><p className="overline">Mulai percakapan</p><h2>Mari bicarakan kemungkinan berikutnya.</h2></div><ArrowLink href="/contact">Hubungi kami</ArrowLink></div></section>
+  </SiteShell>;
 }

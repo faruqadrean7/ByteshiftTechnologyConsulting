@@ -31,6 +31,8 @@ make dev-web
 
 Website tersedia di `http://localhost:3000`. Pemeriksaan API tersedia di `http://127.0.0.1:4000/api/health`. Fondasi sektor tetap ada, tetapi halaman `/sectors` dan detailnya dinonaktifkan secara default sampai tahap ekspansi. Database kosong pada awalnya, karena isi dan status sektor belum diverifikasi.
 
+UI publik untuk website induk tersedia pada Beranda, Tentang, Solusi, Insights, Kontak, dan Privasi. Pratinjau desain admin tersedia saat `next dev` pada `/ui/admin` dan tidak tersedia pada build produksi. Lihat [laporan UI per halaman](docs/ui-review.md) untuk daftar seluruh layar dan status fungsinya.
+
 ## Pemeriksaan
 
 Jalankan `make check` untuk lint dan build frontend serta format, tes, dan check Rust.
